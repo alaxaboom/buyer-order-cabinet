@@ -189,7 +189,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid #d18749; outline-offs
   .status-foot > div + div { padding-left: 13px; }
   .status-foot p { font-size: 11px; }
   .summary-card { padding: 28px 24px; }
-  .summary-amount { font-size: 47px; }
+  .summary-amount { font-size: clamp(34px, 9vw, 47px); }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 15px; }
   .section-heading h2 { font-size: 35px; }
   .section-heading p { font-size: 13px; line-height: 1.5; }

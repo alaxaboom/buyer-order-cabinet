@@ -111,7 +111,7 @@ function App() {
         <section className="overview-grid" aria-label="Состояние заявки и сумма">
           <div className="status-card">
             <div className="card-kicker">СЕЙЧАС ПРОИСХОДИТ</div>
-            <div className="status-heading"><span className="status-icon"><Icon name={isReceived ? 'clock' : 'check'} size={22} /></span><h2>{details.title}</h2></div>
+            <div className="status-heading"><span className="status-icon"><Icon name={stage === 'offer' ? 'check' : 'clock'} size={22} /></span><h2>{details.title}</h2></div>
             <p className="status-description">{details.description}</p>
             <Progress stage={stage} />
             <div className="status-foot"><div><span>СЛЕДУЮЩИЙ ШАГ</span><p>{details.next}</p></div><div><span>ОТ ВАС</span><p>{details.action}</p></div></div>
@@ -125,7 +125,7 @@ function App() {
             <div className="summary-count"><strong>{matchedCount} / {order.totalCount}</strong><span>позиций подобрано</span></div>
             <div className="summary-note">{stage === 'offer' ? 'Одна позиция ещё в подборе. Итог может измениться после её оценки.' : 'Стоимость пока неполная. Счёт появится вместе с предложением.'}</div>
             {stage !== 'offer' ? <span className="invoice-disabled"><Icon name="file" size={18} /> Счёт пока не подготовлен</span> : <a className="download-button" href={invoiceHref} download={order.invoice.filename}><Icon name="download" size={19} /> Скачать учебный счёт <span>PDF</span></a>}
-            <div className="invoice-caption">Документ учебный, не предназначен для оплаты</div>
+            {stage === 'offer' && <div className="invoice-caption">Документ учебный, не предназначен для оплаты</div>}
           </aside>
         </section>
 
